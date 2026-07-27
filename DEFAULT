@@ -1,0 +1,38 @@
+--[[you can make alot of things, you can add a loading screen with a wait(time) before loading the UI on the player's face, its recommended using loading UIs to engage players using your hub, check docs for further instructions.: https://galaxyshubdocumentation.netlify.app/]]
+
+
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Galaxy-BloxYT/Galaxy-s-Hub-Script-Library/refs/heads/main/Library%20engine"))()
+
+local GalaxysHubLib = Library.Construct("My Incredible Hub!")
+
+GalaxysHubLib:Notify("Example", "Description Example", true, {
+    ["Noti. button example"] = function() print("Syntax") end
+})
+
+local Tab = GalaxysHubLib:CreateTab("General")
+TabGen:AddButton("Button Example", function()
+    game.Players.LocalPlayer.Character.Humanoid.Health = 0
+end)
+
+Tab:AddLabel("Label Example")
+
+Tab:AddColorSelection("Color Selection Example (broken for now)", Color3.new(1,1,1), function(color)
+    print("Chosen Color: " .. tostring(color))
+end)
+
+Tab:AddToggle("Toggle Example", function(state)
+end)
+
+Tab:AddSlider("Speed", 16, 100, function(value)
+    game.Players.LocalPlayer.Character.Humanoid.Walkspeed = value
+end)
+
+Tab:AddTextBox("Textbox Example", "Example", {NumbersOnly = true}, function(value) -- NumbersOnly is self-explanatory.
+    print("Example Number:" .. value)
+end)
+
+local Tab = GalaxysHubLib:CreateTab("Configurations")
+Tab:AddButton("Save configurations", function()
+    GalaxysHubLib:Notify("Saved", "Settings have been saved.")
+end)
